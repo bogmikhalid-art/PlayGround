@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#170e2e">
+  <title>BIG TOP — Circus of Wonders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Big Top circus arcade game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Home"><span class="brand-mark">✦</span><span>BIG<span class="brand-pink">TOP</span><small>CIRCUS OF WONDERS</small></span></button>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button><button class="lang-btn" id="langBtn">EN <span>⌄</span></button></div>
+    </header>
+    <section class="hud hidden" id="hud">
+      <div class="hud-left"><div class="hud-pill stage-pill"><span class="live-dot"></span><span id="stageLabel">STAGE 01</span></div><div class="hud-pill score-pill"><span class="pill-icon">✦</span><div><small>SCORE</small><b id="score">000000</b></div></div><div class="hud-pill coin-pill"><span class="coin-icon">●</span><div><small>COINS</small><b id="coins">00</b></div></div></div>
+      <div class="health" id="health" aria-label="3 hearts"><span>♥</span><span>♥</span><span>♥</span></div>
+      <button class="pause-btn" id="pauseBtn">Ⅱ</button>
+    </section>
+    <div class="stage-caption hidden" id="stageCaption"><span class="eyebrow">THE GRAND OPENING</span><strong>FLAMING RING<br><i>LION RIDE</i></strong></div>
+    <div class="center-toast" id="toast"></div>
+    <div class="controls hidden" id="controls">
+      <div class="move-controls"><button class="control-btn" id="slower" aria-label="Slow down">−</button><button class="control-btn" id="faster" aria-label="Speed up">+</button></div>
+      <button class="jump-btn" id="jumpBtn"><span>↑</span><b>JUMP</b></button>
+      <div class="control-hint" id="controlHint">SPACE / TAP TO LEAP</div>
+    </div>
+    <section class="screen menu-screen" id="menuScreen">
+      <div class="menu-copy"><div class="eyebrow"><span class="starburst">✳</span> THE GREATEST SHOW IS HERE</div><h1>Step right up<br>to the <em>extraordinary.</em></h1><p>A dazzling little circus adventure.<br>Big thrills. Tiny danger. Lots of sparkle.</p>
+        <div class="menu-buttons"><button class="primary-btn" id="playBtn"><span>▶</span><b>PLAY</b><i>START THE SHOW</i></button><button class="secondary-btn" id="stageSelectBtn">STAGE SELECT <span>↗</span></button></div>
+        <div class="menu-foot"><span><i class="keycap">SPACE</i> TO JUMP</span><span class="foot-star">✦</span><span>MADE FOR THE BRAVE</span></div>
+      </div>
+      <div class="menu-stamp"><span>ONE<br>MORE<br>SHOW!</span><b>✳</b></div>
+    </section>
+    <section class="screen select-screen hidden" id="selectScreen"><button class="back-link" id="backMenu">← <span>BACK TO MENU</span></button><div class="select-heading"><div class="eyebrow">CHOOSE YOUR ACT</div><h2>Pick a little <em>magic.</em></h2></div><div class="stage-cards">
+      <button class="stage-card active" data-stage="1"><span class="card-number">01 / THE BIG TOP</span><span class="card-art art-lion"><span>🔥</span><b>♌</b><i>✦</i></span><span class="card-title">Lion's leap</span><span class="card-desc">Dodge the flames. Fly through the impossible.</span><span class="card-play">PLAY ACT <b>↗</b></span></button>
+      <button class="stage-card" data-stage="2"><span class="card-number">02 / THE SIDE SHOW</span><span class="card-art art-archer"><span>🎯</span><b>➶</b><i>✦</i></span><span class="card-title">Apple of my eye</span><span class="card-desc">Steady your aim. This one's a little delicate.</span><span class="card-play">PLAY ACT <b>↗</b></span></button></div></section>
+    <section class="screen stage-intro hidden" id="introScreen"><div class="intro-card"><button class="close-intro" id="closeIntro">×</button><div class="intro-icon" id="introIcon">♌</div><div class="eyebrow" id="introEyebrow">ACT ONE • THE GRAND ARENA</div><h2 id="introTitle">Flaming ring<br><em>lion ride</em></h2><p id="introText">Time your leap through the fiery hoops. Clean center shots make the whole tent slow down.</p><div class="how-to"><span class="how-icon">↑</span><span><b id="howTitle">JUMP TO FLY</b><small id="howText">Tap anywhere, hit SPACE, or press the jump button.</small></span></div><button class="primary-btn intro-play" id="beginBtn"><span>✦</span><b>LET'S GO</b><i>THE CROWD IS WAITING</i></button></div></section>
+    <section class="screen pause-screen hidden" id="pauseScreen"><div class="modal-card"><div class="eyebrow">TAKE A BREATHER</div><h2>Intermission.</h2><p>Your audience is holding its breath.</p><button class="primary-btn" id="resumeBtn"><span>▶</span><b>BACK TO THE SHOW</b></button><button class="text-btn" id="quitBtn">LEAVE THE ARENA</button></div></section>
+    <section class="screen result-screen hidden" id="resultScreen"><div class="modal-card result-card"><div class="result-spark">✦</div><div class="eyebrow" id="resultEyebrow">THE CROWD GOES WILD</div><h2 id="resultTitle">Encore!</h2><p id="resultText">What a show. You made the impossible look easy.</p><div class="result-score"><small>FINAL SCORE</small><b id="finalScore">000000</b></div><div class="result-actions"><button class="primary-btn" id="againBtn"><span>↻</span><b>PLAY AGAIN</b></button><button class="secondary-btn" id="resultMenuBtn">MAIN MENU <span>⌂</span></button></div></div></section>
+    <section class="aim-panel hidden" id="aimPanel"><span class="aim-label">AIM &amp; HOLD</span><span class="aim-help">DRAG TO SET YOUR SHOT</span><span class="aim-power"><i id="powerBar"></i></span></section>
+    <div class="mobile-actions hidden" id="mobileActions"><button class="fire-btn" id="fireBtn"><span>➶</span><b>SHOOT</b></button></div>
+    <footer class="game-footer"><span>© <b>BIG TOP</b> • EST. 1924</span><span class="footer-center">A CIRCUS ARCADE ADVENTURE</span><span>BUILT FOR <b>WONDER</b> <i>✦</i></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
